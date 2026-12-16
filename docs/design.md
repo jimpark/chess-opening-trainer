@@ -436,8 +436,8 @@ without the app shell.
   `xcrun simctl boot`.
 - A physical device needs `tauri ios dev "<device name>" --host`, with the name before `--host`,
   which otherwise reads the name as an IP address. Tauri's `xcodebuild` call does not register
-  new devices. Register one once with `xcodebuild -allowProvisioningUpdates
--allowProvisioningDeviceRegistration -destination id=<UDID> ...`; the build then fails at the
+  new devices. To register one, run `xcodebuild` once with
+  `-allowProvisioningDeviceRegistration` and `-allowProvisioningUpdates`. That build fails at the
   Rust step, but the device is registered and the development profile is created.
 - Touch layouts are CSS media queries at the end of `App.css`; the views are the same as on the
   desktop. A portrait window puts the panel under the board, where it scrolls on its own. A

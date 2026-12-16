@@ -134,7 +134,7 @@ install-app: build
 popularity:
     node scripts/fetch-popularity.mjs
 
-# Regenerate the app icons in src-tauri/icons from assets/icon.png
+# Regenerate the app icons in src-tauri/icons and the iOS project from assets/icon.png
 icons:
     npx tauri icon assets/icon.png
     node -e "for (const d of ['android', 'ios']) require('fs').rmSync('src-tauri/icons/' + d, { recursive: true, force: true })"
