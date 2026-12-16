@@ -85,12 +85,23 @@ dmg:
 release profile="notary":
     #!/usr/bin/env bash
     set -euo pipefail
-    identity=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)
+    # Several certificates can share a name, which makes the name ambiguous to codesign. Sign
+    # with the SHA-1 hash of the one that expires last.
+    identity=""
+    latest=0
+    for hash in $(security find-identity -v -p codesigning | awk '/"Developer ID Application: /{print $2}'); do
+        end=$(security find-certificate -a -Z -p | awk -v h="SHA-1 hash: $hash" '$0 == h {f = 1; next} /^SHA-1 hash:/ {f = 0} f' | openssl x509 -noout -enddate | cut -d= -f2)
+        epoch=$(date -j -f "%b %e %T %Y %Z" "$end" +%s)
+        if [ "$epoch" -gt "$latest" ]; then
+            identity=$hash
+            latest=$epoch
+        fi
+    done
     if [ -z "$identity" ]; then
         echo "No Developer ID Application certificate in the keychain" >&2
         exit 1
     fi
-    echo "Signing as $identity"
+    echo "Signing with the Developer ID Application certificate $identity, valid until $(date -r "$latest" +%Y-%m-%d)"
     # Tauri signs the .app and .dmg and warns that it skips notarization, which follows here.
     APPLE_SIGNING_IDENTITY="$identity" just dmg
     app="dist-mac/Chess Opening Trainer.app"
