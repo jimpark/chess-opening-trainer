@@ -428,8 +428,12 @@ without the app shell.
 
 - Web: replace the Tauri `Storage` implementation with `sqlite-wasm` on OPFS and the `Engine`
   implementation with Stockfish WASM. Multi-threaded WASM needs COOP/COEP headers.
-- Mobile: Tauri 2 builds for iOS and Android. Stockfish is already linked into the app, which
-  iOS requires. Not yet built or tested for iOS.
+- Mobile: Tauri 2 builds for iOS and Android. Stockfish is linked into the app, which iOS
+  requires. The iOS project is in `src-tauri/gen/apple`; `just ios` runs it in a simulator
+  through `tauri ios dev`, the only Tauri command that targets a simulator (`ios run` and
+  `ios build` build for a device). Simulator builds sign ad hoc (`project.yml`); a device build
+  needs a development team. The UI still uses the desktop layout: on a phone in portrait the
+  board width formula comes out negative and the board disappears.
 
 ## Out of scope for v1
 

@@ -1,0 +1,462 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2B85076910B0718554852089 /* libapp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 189E1D1F6ECFB92ABA4C35B7 /* libapp.a */; };
+		2F37ABBB971AE43B4871D270 /* main.mm in Sources */ = {isa = PBXBuildFile; fileRef = 5AC6ABFF1FC35F5606DFD9C4 /* main.mm */; };
+		3985C5EEFEB2686E6D180D65 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DAA5434BDA5AF0CD7D791AF3 /* QuartzCore.framework */; };
+		5280BDD5DEAEA9D3EA86D6B2 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C85BE67968E3415B9C577A7 /* CoreGraphics.framework */; };
+		5C7D55BFCE646F422647AA17 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB0169B5183479BE4424E5F1 /* MetalKit.framework */; };
+		60792451D60D91BB06D5FBD6 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B71F28972ED9804A177FB0B6 /* Metal.framework */; };
+		639F5A2B6AFFB170053E502E /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E52B42F449D0058B5F31DCA5 /* UIKit.framework */; };
+		74B623D37A038861FE0963A0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AFD81278162CF6F061F8AD18 /* Assets.xcassets */; };
+		9116E3132B5D49C05B3758C9 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8F1ED525B1C1FFCA27970B76 /* WebKit.framework */; };
+		C0BACA58EBB4D904EF954631 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E754E40F120DFB10971748E /* Security.framework */; };
+		DEEA22D9245284DFFA5DEB7B /* assets in Resources */ = {isa = PBXBuildFile; fileRef = D6933107592D3C4AC4C5B006 /* assets */; };
+		E9171ED7E087D5A118FE829E /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E83FC0EFE7D1CD1AF70A6D38 /* LaunchScreen.storyboard */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0825A25C7D1E515854F388F8 /* chess-opening-trainer_iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "chess-opening-trainer_iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0C85BE67968E3415B9C577A7 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		189E1D1F6ECFB92ABA4C35B7 /* libapp.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libapp.a; sourceTree = "<group>"; };
+		4B7BD5BC2DA980D3B526E3DB /* stockfish.rs */ = {isa = PBXFileReference; path = stockfish.rs; sourceTree = "<group>"; };
+		5AC6ABFF1FC35F5606DFD9C4 /* main.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = main.mm; sourceTree = "<group>"; };
+		60A8C5913A54C56FEEB0B8C0 /* main.rs */ = {isa = PBXFileReference; path = main.rs; sourceTree = "<group>"; };
+		8F1ED525B1C1FFCA27970B76 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		9869F39477B286519CAC7E16 /* lib.rs */ = {isa = PBXFileReference; path = lib.rs; sourceTree = "<group>"; };
+		9E754E40F120DFB10971748E /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		AB0169B5183479BE4424E5F1 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		AF5287FAD52DC95F557BE2A6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AFD81278162CF6F061F8AD18 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B71F28972ED9804A177FB0B6 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		D6933107592D3C4AC4C5B006 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = assets; sourceTree = SOURCE_ROOT; };
+		DAA5434BDA5AF0CD7D791AF3 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		DC01F46CC7DF1E65036F5047 /* chess-opening-trainer_iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "chess-opening-trainer_iOS.entitlements"; sourceTree = "<group>"; };
+		E52B42F449D0058B5F31DCA5 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		E83FC0EFE7D1CD1AF70A6D38 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		E9F195AE06BB7F24C5A721C0 /* bindings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bindings.h; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4483246C65412D6C9C779710 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B85076910B0718554852089 /* libapp.a in Frameworks */,
+				5280BDD5DEAEA9D3EA86D6B2 /* CoreGraphics.framework in Frameworks */,
+				60792451D60D91BB06D5FBD6 /* Metal.framework in Frameworks */,
+				5C7D55BFCE646F422647AA17 /* MetalKit.framework in Frameworks */,
+				3985C5EEFEB2686E6D180D65 /* QuartzCore.framework in Frameworks */,
+				C0BACA58EBB4D904EF954631 /* Security.framework in Frameworks */,
+				639F5A2B6AFFB170053E502E /* UIKit.framework in Frameworks */,
+				9116E3132B5D49C05B3758C9 /* WebKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0ED620817D7F31FD95406305 /* chess-opening-trainer */ = {
+			isa = PBXGroup;
+			children = (
+				5AC6ABFF1FC35F5606DFD9C4 /* main.mm */,
+				5505250D577F2599D0C77E5C /* bindings */,
+			);
+			path = "chess-opening-trainer";
+			sourceTree = "<group>";
+		};
+		25B1E30140DE4FF3D411B38F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0825A25C7D1E515854F388F8 /* chess-opening-trainer_iOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		36CBB8C83759AFA722E2FC82 /* Externals */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Externals;
+			sourceTree = "<group>";
+		};
+		5505250D577F2599D0C77E5C /* bindings */ = {
+			isa = PBXGroup;
+			children = (
+				E9F195AE06BB7F24C5A721C0 /* bindings.h */,
+			);
+			path = bindings;
+			sourceTree = "<group>";
+		};
+		55BFFC23574E232195BBD113 /* chess-opening-trainer_iOS */ = {
+			isa = PBXGroup;
+			children = (
+				DC01F46CC7DF1E65036F5047 /* chess-opening-trainer_iOS.entitlements */,
+				AF5287FAD52DC95F557BE2A6 /* Info.plist */,
+			);
+			path = "chess-opening-trainer_iOS";
+			sourceTree = "<group>";
+		};
+		8A2C980882A726D7BC5B4F8B /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				0ED620817D7F31FD95406305 /* chess-opening-trainer */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		C312CA18ED8DD378196CCCBC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0C85BE67968E3415B9C577A7 /* CoreGraphics.framework */,
+				189E1D1F6ECFB92ABA4C35B7 /* libapp.a */,
+				B71F28972ED9804A177FB0B6 /* Metal.framework */,
+				AB0169B5183479BE4424E5F1 /* MetalKit.framework */,
+				DAA5434BDA5AF0CD7D791AF3 /* QuartzCore.framework */,
+				9E754E40F120DFB10971748E /* Security.framework */,
+				E52B42F449D0058B5F31DCA5 /* UIKit.framework */,
+				8F1ED525B1C1FFCA27970B76 /* WebKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		ED92DC7C866E63C543FDC632 = {
+			isa = PBXGroup;
+			children = (
+				D6933107592D3C4AC4C5B006 /* assets */,
+				AFD81278162CF6F061F8AD18 /* Assets.xcassets */,
+				E83FC0EFE7D1CD1AF70A6D38 /* LaunchScreen.storyboard */,
+				55BFFC23574E232195BBD113 /* chess-opening-trainer_iOS */,
+				36CBB8C83759AFA722E2FC82 /* Externals */,
+				8A2C980882A726D7BC5B4F8B /* Sources */,
+				FBC2C5CD9F1630A3DA9CC2E0 /* src */,
+				C312CA18ED8DD378196CCCBC /* Frameworks */,
+				25B1E30140DE4FF3D411B38F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FBC2C5CD9F1630A3DA9CC2E0 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				9869F39477B286519CAC7E16 /* lib.rs */,
+				60A8C5913A54C56FEEB0B8C0 /* main.rs */,
+				4B7BD5BC2DA980D3B526E3DB /* stockfish.rs */,
+			);
+			name = src;
+			path = ../../src;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C5E13DC25D646114885A540F /* chess-opening-trainer_iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 66EEECE0525071C00B8E5C91 /* Build configuration list for PBXNativeTarget "chess-opening-trainer_iOS" */;
+			buildPhases = (
+				74B54E04E976C6F60D757815 /* Build Rust Code */,
+				BC37F1B055462B24DB44FCFF /* Sources */,
+				1BE70204C6BC3EBE47FFF5D7 /* Resources */,
+				4483246C65412D6C9C779710 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "chess-opening-trainer_iOS";
+			packageProductDependencies = (
+			);
+			productName = "chess-opening-trainer_iOS";
+			productReference = 0825A25C7D1E515854F388F8 /* chess-opening-trainer_iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		601A585EA43F79FE15F28B04 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 1A53A9B4013093FDE4C045C6 /* Build configuration list for PBXProject "chess-opening-trainer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = ED92DC7C866E63C543FDC632;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 25B1E30140DE4FF3D411B38F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C5E13DC25D646114885A540F /* chess-opening-trainer_iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1BE70204C6BC3EBE47FFF5D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74B623D37A038861FE0963A0 /* Assets.xcassets in Resources */,
+				E9171ED7E087D5A118FE829E /* LaunchScreen.storyboard in Resources */,
+				DEEA22D9245284DFFA5DEB7B /* assets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		74B54E04E976C6F60D757815 /* Build Rust Code */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Rust Code";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Externals/x86_64/${CONFIGURATION}/libapp.a",
+				"$(SRCROOT)/Externals/arm64/${CONFIGURATION}/libapp.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "npm run -- tauri ios xcode-script -v --platform \"${PLATFORM_DISPLAY_NAME:?}\" --sdk-root \"${SDKROOT:?}\" --framework-search-paths \"${FRAMEWORK_SEARCH_PATHS:?}\" --header-search-paths \"${HEADER_SEARCH_PATHS:?}\" --gcc-preprocessor-definitions \"${GCC_PREPROCESSOR_DEFINITIONS:-}\" --configuration \"${CONFIGURATION:?}\" ${FORCE_COLOR} ${ARCHS:?}\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BC37F1B055462B24DB44FCFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F37ABBB971AE43B4871D270 /* main.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6B65E9C9C4804AAED8B300E2 /* debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = debug;
+		};
+		6D0045E29A579A138D3D4A97 /* release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ARCHS = (
+					arm64,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "chess-opening-trainer_iOS/chess-opening-trainer_iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_BITCODE = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = "chess-opening-trainer_iOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jimpark.chess-opening-trainer;
+				PRODUCT_NAME = "Chess Opening Trainer";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALID_ARCHS = arm64;
+			};
+			name = release;
+		};
+		B9CCFAD68EC3B00BD4BE4342 /* debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ARCHS = (
+					arm64,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "chess-opening-trainer_iOS/chess-opening-trainer_iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_BITCODE = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = "chess-opening-trainer_iOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jimpark.chess-opening-trainer;
+				PRODUCT_NAME = "Chess Opening Trainer";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALID_ARCHS = arm64;
+			};
+			name = debug;
+		};
+		CD9665ED1DBFF113D7CA6BE1 /* release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A53A9B4013093FDE4C045C6 /* Build configuration list for PBXProject "chess-opening-trainer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6B65E9C9C4804AAED8B300E2 /* debug */,
+				CD9665ED1DBFF113D7CA6BE1 /* release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = debug;
+		};
+		66EEECE0525071C00B8E5C91 /* Build configuration list for PBXNativeTarget "chess-opening-trainer_iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B9CCFAD68EC3B00BD4BE4342 /* debug */,
+				6D0045E29A579A138D3D4A97 /* release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 601A585EA43F79FE15F28B04 /* Project object */;
+}

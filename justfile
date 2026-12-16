@@ -78,6 +78,11 @@ dmg:
     cp src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg dist-mac/
     @ls -1 dist-mac
 
+# Run the iOS app in a simulator, with the UI served by the Vite dev server (macOS)
+[macos]
+ios device="iPhone 16 Pro":
+    npx tauri ios dev "{{device}}"
+
 # Build the web assets only
 build-web:
     npm run build
