@@ -69,6 +69,16 @@ build:
 build-app:
     npm run tauri build -- --bundles app
 
+# Build a universal (Apple Silicon and Intel) .app and .dmg in dist-mac/ (macOS)
+[macos]
+dmg:
+    for t in aarch64-apple-darwin x86_64-apple-darwin universal-apple-darwin; do test -f src-tauri/binaries/stockfish-$t || node scripts/fetch-stockfish.mjs $t; done
+    npm run tauri build -- --target universal-apple-darwin --bundles app,dmg
+    rm -rf dist-mac && mkdir dist-mac
+    cp -R "src-tauri/target/universal-apple-darwin/release/bundle/macos/Chess Opening Trainer.app" dist-mac/
+    cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg dist-mac/
+    @ls -1 dist-mac
+
 # Build the web assets only
 build-web:
     npm run build
@@ -88,16 +98,16 @@ install-app: build
 popularity:
     node scripts/fetch-popularity.mjs
 
-# Regenerate the app icons in src-tauri/icons from assets/icon.svg
+# Regenerate the app icons in src-tauri/icons from assets/icon.png
 icons:
-    npx tauri icon assets/icon.svg
+    npx tauri icon assets/icon.png
     node -e "for (const d of ['android', 'ios']) require('fs').rmSync('src-tauri/icons/' + d, { recursive: true, force: true })"
 
 # Delete the browser dev database in .dev-data/
 reset-dev-data:
     node -e "require('fs').rmSync('.dev-data', { recursive: true, force: true })"
 
-# Delete build output: dist/ and the Rust target directory
+# Delete build output: dist/, dist-mac/ and the Rust target directory
 clean:
-    node -e "require('fs').rmSync('dist', { recursive: true, force: true })"
+    node -e "for (const d of ['dist', 'dist-mac']) require('fs').rmSync(d, { recursive: true, force: true })"
     cargo clean --manifest-path src-tauri/Cargo.toml

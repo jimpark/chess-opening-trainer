@@ -29,6 +29,12 @@ const ASSETS = {
     binary: "stockfish-macos-universal",
     lipoArch: "x86_64",
   },
+  // Tauri's universal macOS build looks for a sidecar named for this pseudo-triple.
+  "universal-apple-darwin": {
+    file: "stockfish-macos-universal.tar.gz",
+    sha256: "a1f0e3bcc5a6927a11fe6fc8e54a779754645f3c2bae2cf13420fd1957adaa77",
+    binary: "stockfish-macos-universal",
+  },
   "x86_64-pc-windows-msvc": {
     file: "stockfish-windows-x86-64-universal.zip",
     sha256: "3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7",

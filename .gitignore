@@ -24,3 +24,4 @@ dist-ssr
 *.sw?
 *.tsbuildinfo
 .dev-data/
+/dist-mac/

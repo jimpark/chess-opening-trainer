@@ -26,6 +26,13 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "category": "BoardGame",
+    "shortDescription": "Learn and drill chess openings",
+    "longDescription": "Learn chess openings as White and Black, get quizzed on the book moves, and review them with spaced repetition. Stockfish evaluates positions as you explore and practice.",
+    "copyright": "Copyright © 2026 Jim Park. Licensed under the GPL-3.0-or-later.",
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
     "externalBin": ["binaries/stockfish"],
     "resources": {
