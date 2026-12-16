@@ -831,6 +831,11 @@ button.delete.confirm {
     --chrome: calc(10px + env(safe-area-inset-top));
   }
 
+  /* Two quick taps outside a button or the board would zoom the page. Pinch zoom still works. */
+  html {
+    touch-action: manipulation;
+  }
+
   body {
     overscroll-behavior: none;
   }

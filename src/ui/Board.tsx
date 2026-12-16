@@ -55,9 +55,15 @@ export function Board({ pos, fen, orientation, lastMove, shapes, interactive = t
   const config = useRef<Config>({});
   /** Incremented each time props are applied, to detect a move the parent ignored. */
   const applied = useRef(0);
+  /**
+   * The first position and orientation. Without them chessground starts from the standard
+   * position and animates every piece to the real one, which shows when a board mounts mid-game.
+   */
+  const initial = useRef({ fen, orientation });
 
   useEffect(() => {
     api.current = Chessground(el.current!, {
+      ...initial.current,
       movable: { free: false, showDests: true },
       draggable: { showGhost: true },
       highlight: { lastMove: true, check: true },
