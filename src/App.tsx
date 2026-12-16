@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { lichessBook } from "./bookData";
 import { addImportedLines, linesFromPgn } from "./core/pgnImport";
 import { imports, type Db } from "./core/store";
@@ -60,8 +60,9 @@ export default function App() {
   if (!dbReady) return <p className="loading">Loading…</p>;
 
   const tabButton = (t: Tab, label: string) => (
-    <button className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
-      {label}
+    <button className={tab === t ? "on" : ""} onClick={() => setTab(t)} aria-current={tab === t ? "page" : undefined}>
+      <TabIcon tab={t} />
+      <span>{label}</span>
     </button>
   );
 
@@ -110,5 +111,50 @@ export default function App() {
         </div>
       </main>
     </div>
+  );
+}
+
+/** Tab bar icon, shown on phones and tablets (see App.css). */
+function TabIcon({ tab }: { tab: Tab }) {
+  const paths: Record<Tab, ReactNode> = {
+    study: (
+      <>
+        <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
+        <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
+      </>
+    ),
+    review: (
+      <>
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M12 7v5l3 2" />
+      </>
+    ),
+    explore: (
+      <>
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="m16 8-2.2 5.8L8 16l2.2-5.8z" />
+      </>
+    ),
+    setup: (
+      <>
+        <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
+        <path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17" />
+      </>
+    ),
+  };
+  return (
+    <svg
+      className="tab-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {paths[tab]}
+    </svg>
   );
 }

@@ -432,8 +432,15 @@ without the app shell.
   requires. The iOS project is in `src-tauri/gen/apple`; `just ios` runs it in a simulator
   through `tauri ios dev`, the only Tauri command that targets a simulator (`ios run` and
   `ios build` build for a device). Simulator builds sign ad hoc (`project.yml`); a device build
-  needs a development team. The UI still uses the desktop layout: on a phone in portrait the
-  board width formula comes out negative and the board disappears.
+  needs a development team. `tauri ios dev` does not boot a simulator; boot it first with
+  `xcrun simctl boot`.
+- Touch layouts are CSS media queries at the end of `App.css`; the views are the same as on the
+  desktop. A portrait window puts the panel under the board, where it scrolls on its own. A
+  phone (600px wide or less) gets a full-width board, a horizontal eval bar and a bottom tab
+  bar; a phone in landscape gets a tab rail on the left; an iPad gets the tab bar as a pill at
+  the top. A touch screen (`pointer: coarse`) gets 44pt controls, 16px input text so iOS does
+  not zoom on focus, and no hover backgrounds. `--chrome` is the extra height the touch layout
+  reserves in the board width formulas.
 
 ## Out of scope for v1
 

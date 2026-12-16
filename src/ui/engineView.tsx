@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { sanLine } from "../core/explore";
 import { formatScore, type Analysis, type AnalyzeOptions, type Score } from "../core/uci";
 import { cacheAnalysis, cachedAnalysis } from "../core/store";
@@ -61,7 +61,7 @@ export function useAnalysis(
   return { available: eng !== undefined, analysis, running };
 }
 
-/** Vertical bar: White's share grows with White's advantage. Uses Lichess's win-chance curve. */
+/** Vertical bar, horizontal on phones (see App.css): White's share grows with White's advantage. Uses Lichess's win-chance curve. */
 export function EvalBar({ score, orientation }: { score: Score | undefined; orientation: "white" | "black" }) {
   let white = 50;
   if (score) {
@@ -69,8 +69,12 @@ export function EvalBar({ score, orientation }: { score: Score | undefined; orie
     else white = 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * score.cp)) - 1);
   }
   return (
-    <div className={`evalbar ${orientation}`} title={score ? formatScore(score) : "No evaluation"}>
-      <div className="evalbar-white" style={{ height: `${white}%` }} />
+    <div
+      className={`evalbar ${orientation}`}
+      title={score ? formatScore(score) : "No evaluation"}
+      style={{ "--white": `${white}%` } as CSSProperties}
+    >
+      <div className="evalbar-white" />
       <span className="evalbar-label">{score ? formatScore(score) : ""}</span>
     </div>
   );

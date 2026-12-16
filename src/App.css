@@ -8,6 +8,9 @@
   --accent: #5b8a3c;
   --warn: #b5541c;
   --current: #d8e8c8;
+  --fill: #e6e2da;
+  /* Height the touch layout adds above and below the board: safe area, tab pill, taller controls. */
+  --chrome: 0px;
   font-family:
     system-ui,
     -apple-system,
@@ -29,6 +32,7 @@
     --accent: #8fbf6a;
     --warn: #e08a54;
     --current: #3d4a32;
+    --fill: #34322e;
   }
 }
 
@@ -70,7 +74,6 @@ button:disabled {
 }
 
 .board {
-  width: min(calc(100vh - 100px), calc(100vw - 400px));
   aspect-ratio: 1;
 }
 
@@ -230,6 +233,8 @@ ol {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  /* Zero on the desktop. On iOS the page extends under the status bar and the home indicator. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
 
 .app main {
@@ -260,7 +265,7 @@ ol {
 }
 
 .board {
-  width: min(calc(100vh - 150px), calc(100vw - 400px));
+  width: min(calc(100vh - 150px - var(--chrome)), calc(100vw - 400px));
 }
 
 /* Study */
@@ -278,7 +283,7 @@ ol {
 }
 
 .study .board {
-  width: min(calc(100vh - 200px), calc(100vw - 400px));
+  width: min(calc(100vh - 200px - var(--chrome)), calc(100vw - 400px));
 }
 
 .study-bar {
@@ -446,8 +451,11 @@ button.primary {
 }
 
 .evalbar-white {
+  height: var(--white, 50%);
   background: #f0f0f0;
-  transition: height 0.3s;
+  transition:
+    height 0.3s,
+    width 0.3s;
 }
 
 .evalbar-label {
@@ -464,11 +472,11 @@ button.primary {
 }
 
 .board-row .board {
-  width: min(calc(100vh - 150px), calc(100vw - 430px));
+  width: min(calc(100vh - 150px - var(--chrome)), calc(100vw - 430px));
 }
 
 .study .board-row .board {
-  width: min(calc(100vh - 200px), calc(100vw - 430px));
+  width: min(calc(100vh - 200px - var(--chrome)), calc(100vw - 430px));
 }
 
 .controls button.on {
@@ -808,4 +816,355 @@ button.delete.confirm {
 
 .analyze .warn {
   margin: 8px 0 0;
+}
+
+/* Phones and tablets. The mockups are in the design canvas linked from docs/design.md (Mobile). */
+
+.tab-icon {
+  display: none;
+  width: 26px;
+  height: 26px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --chrome: calc(10px + env(safe-area-inset-top));
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  /* iOS zooms in on a focused field whose text is smaller than 16px. */
+  input,
+  textarea {
+    font-size: 16px;
+  }
+
+  button,
+  .board {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+
+  .controls button {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+  }
+
+  .segmented button {
+    min-height: 36px;
+    padding: 4px 14px;
+  }
+
+  button.link {
+    padding: 10px 4px;
+  }
+
+  .move {
+    padding: 6px 8px;
+  }
+
+  .bookmoves button,
+  .results button,
+  .families button {
+    padding: 12px 8px;
+  }
+
+  .palette button {
+    width: 52px;
+    height: 52px;
+  }
+
+  .tabs {
+    position: relative;
+  }
+
+  .nav-note {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin: 0;
+    padding: 4px;
+    text-align: center;
+    background: var(--hover);
+  }
+}
+
+/* A tap leaves :hover on the tapped element, so touch screens show no hover backgrounds. */
+@media (hover: none) {
+  .move:hover:not(.current),
+  .pv .move:not(:disabled):hover,
+  .bookmoves button:hover:not(.next),
+  .results button:hover,
+  .families button:hover {
+    background: none;
+  }
+
+  .controls button:not(:disabled):hover {
+    background: var(--panel);
+  }
+
+  .controls button.on:hover {
+    background: var(--current);
+  }
+
+  .palette button:hover:not(.on) {
+    background: var(--bg);
+  }
+}
+
+/* iPad: the tab bar floats as a pill at the top. */
+@media (pointer: coarse) and (min-width: 601px) and (min-height: 501px) {
+  .tabs {
+    align-self: center;
+    gap: 2px;
+    margin-top: 8px;
+    padding: 4px;
+    border: none;
+    border-radius: 22px;
+    background: var(--fill);
+  }
+
+  .tabs button {
+    height: 36px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 18px;
+  }
+
+  .tabs button.on {
+    color: var(--accent);
+    background: var(--panel);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+  }
+}
+
+/* Portrait windows and phones: the panel goes below the board and scrolls on its own. */
+@media (max-width: 600px), (max-aspect-ratio: 1/1) {
+  .explore {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .board-column {
+    align-items: center;
+  }
+
+  .panel {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 120px;
+  }
+
+  .app .explore .board {
+    width: min(calc(100vw - 80px), calc(100vh - 440px - var(--chrome)));
+  }
+
+  .app .study .explore .board {
+    width: min(calc(100vw - 80px), calc(100vh - 490px - var(--chrome)));
+  }
+}
+
+/* iPhone: full-width board, flat eval bar, tab bar at the bottom. */
+@media (max-width: 600px) {
+  .tabs {
+    order: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 6px 0 calc(4px + env(safe-area-inset-bottom));
+    border-bottom: none;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  .tabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 0;
+    border: none;
+    border-radius: 0;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .tabs button.on {
+    color: var(--accent);
+  }
+
+  .tab-icon {
+    display: block;
+  }
+
+  .nav-note {
+    top: auto;
+    bottom: 100%;
+  }
+
+  .explore {
+    padding: 0;
+    gap: 0;
+  }
+
+  .study .explore {
+    padding-top: 0;
+  }
+
+  .board-column {
+    gap: 0;
+  }
+
+  /* Explore has more buttons than fit; the row scrolls sideways. */
+  .controls {
+    align-self: stretch;
+    overflow-x: auto;
+    padding: 6px 12px;
+  }
+
+  .controls button {
+    flex: none;
+  }
+
+  .panel {
+    border-radius: 0;
+    border-width: 1px 0 0;
+    padding: 12px 16px;
+  }
+
+  .app .explore .board {
+    width: min(100vw, calc(100vh - 280px - var(--chrome)));
+  }
+
+  .app .study .explore .board {
+    width: min(100vw, calc(100vh - 330px - var(--chrome)));
+  }
+
+  .board-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .evalbar {
+    width: 100%;
+    height: 14px;
+    border-radius: 0;
+    flex-direction: row;
+  }
+
+  .evalbar.black {
+    flex-direction: row-reverse;
+  }
+
+  .evalbar-white {
+    width: var(--white, 50%);
+    height: auto;
+  }
+
+  .evalbar-label {
+    writing-mode: horizontal-tb;
+    font-size: 10px;
+  }
+
+  .study-bar {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 8px 12px;
+  }
+
+  .picker {
+    padding: 12px;
+  }
+
+  .picker-head {
+    flex-wrap: wrap;
+  }
+
+  .picker-head h1 {
+    flex-basis: 100%;
+  }
+
+  .families .count.games {
+    display: none;
+  }
+
+  .row-action {
+    flex-basis: 56px;
+  }
+
+  .review-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* iPhone in landscape: the tabs move to a rail on the left so the board keeps the height. */
+@media (pointer: coarse) and (min-width: 601px) and (max-height: 500px) {
+  :root {
+    --chrome: 0px;
+  }
+
+  .app {
+    flex-direction: row;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .app main {
+    min-width: 0;
+  }
+
+  .tabs {
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 4px;
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
+
+  .tabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px;
+    border: none;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .tabs button.on {
+    color: var(--accent);
+  }
+
+  .tab-icon {
+    display: block;
+  }
+
+  .explore {
+    padding: 10px;
+  }
+
+  .study .explore {
+    padding-top: 6px;
+  }
+
+  .app .explore .board {
+    width: min(calc(100vh - 80px - env(safe-area-inset-bottom)), calc(100vw - 460px));
+  }
+
+  .app .study .explore .board {
+    width: min(calc(100vh - 130px - env(safe-area-inset-bottom)), calc(100vw - 460px));
+  }
+
+  .study-bar {
+    padding: 6px 10px 0;
+  }
 }
