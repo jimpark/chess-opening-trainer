@@ -16,6 +16,7 @@ npm run dev               # run the UI in a browser at http://localhost:1420, en
 npm test                  # core logic tests; the Stockfish test runs if the binary is present
 npm run tauri build       # release bundle
 just dmg                  # Apple Silicon .app and .dmg in dist-mac/
+just release              # the same, signed with your Developer ID and notarized
 ```
 
 ## License

@@ -78,6 +78,38 @@ dmg:
     cp src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg dist-mac/
     @ls -1 dist-mac
 
+# Signs with the Developer ID certificate in the keychain and notarizes with a notarytool
+# keychain profile; create one with `xcrun notarytool store-credentials <profile>`.
+# Build a signed, notarized and stapled .app and .dmg in dist-mac/ (macOS)
+[macos]
+release profile="notary":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    identity=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)
+    if [ -z "$identity" ]; then
+        echo "No Developer ID Application certificate in the keychain" >&2
+        exit 1
+    fi
+    echo "Signing as $identity"
+    # Tauri signs the .app and .dmg and warns that it skips notarization, which follows here.
+    APPLE_SIGNING_IDENTITY="$identity" just dmg
+    app="dist-mac/Chess Opening Trainer.app"
+    dmg=$(ls dist-mac/*.dmg)
+    result=$(mktemp)
+    xcrun notarytool submit "$dmg" --keychain-profile "{{profile}}" --wait --output-format plist > "$result"
+    status=$(plutil -extract status raw "$result")
+    id=$(plutil -extract id raw "$result")
+    if [ "$status" != "Accepted" ]; then
+        echo "Notarization $status. Apple's log:" >&2
+        xcrun notarytool log "$id" --keychain-profile "{{profile}}" >&2
+        exit 1
+    fi
+    xcrun stapler staple "$dmg"
+    xcrun stapler staple "$app"
+    spctl --assess --type execute "$app"
+    spctl --assess --type open --context context:primary-signature "$dmg"
+    echo "Notarized: $dmg"
+
 # Run the iOS app in a simulator, with the UI served by the Vite dev server (macOS)
 [macos]
 ios device="iPhone 16 Pro":
