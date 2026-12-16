@@ -434,6 +434,11 @@ without the app shell.
   `ios build` build for a device). Simulator builds sign ad hoc (`project.yml`); a device build
   needs a development team. `tauri ios dev` does not boot a simulator; boot it first with
   `xcrun simctl boot`.
+- A physical device needs `tauri ios dev "<device name>" --host`, with the name before `--host`,
+  which otherwise reads the name as an IP address. Tauri's `xcodebuild` call does not register
+  new devices. Register one once with `xcodebuild -allowProvisioningUpdates
+-allowProvisioningDeviceRegistration -destination id=<UDID> ...`; the build then fails at the
+  Rust step, but the device is registered and the development profile is created.
 - Touch layouts are CSS media queries at the end of `App.css`; the views are the same as on the
   desktop. A portrait window puts the panel under the board, where it scrolls on its own. A
   phone (600px wide or less) gets a full-width board, a horizontal eval bar and a bottom tab
