@@ -134,10 +134,14 @@ install-app: build
 popularity:
     node scripts/fetch-popularity.mjs
 
-# Regenerate the app icons in src-tauri/icons and the iOS project from assets/icon.png
+# iOS masks a full-bleed opaque square, so the iOS project uses assets/icon-ios.png: the
+# artwork of assets/icon.png without the transparent margin and rounded corners.
+# Regenerate the app icons in src-tauri/icons from assets/icon.png and the iOS project from assets/icon-ios.png
 icons:
     npx tauri icon assets/icon.png
     node -e "for (const d of ['android', 'ios']) require('fs').rmSync('src-tauri/icons/' + d, { recursive: true, force: true })"
+    npx tauri icon assets/icon-ios.png -o src-tauri/target/ios-icons
+    node -e "const fs = require('fs'); const src = 'src-tauri/target/ios-icons/ios/'; for (const f of fs.readdirSync(src)) fs.copyFileSync(src + f, 'src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset/' + f); fs.rmSync('src-tauri/target/ios-icons', { recursive: true, force: true })"
 
 # Delete the browser dev database in .dev-data/
 reset-dev-data:
