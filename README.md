@@ -15,7 +15,7 @@ npm run tauri dev         # run the app
 npm run dev               # run the UI in a browser at http://localhost:1420, engine included
 npm test                  # core logic tests; the Stockfish test runs if the binary is present
 npm run tauri build       # release bundle
-just dmg                  # universal macOS .app and .dmg in dist-mac/
+just dmg                  # Apple Silicon .app and .dmg in dist-mac/
 ```
 
 ## License

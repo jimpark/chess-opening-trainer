@@ -69,14 +69,14 @@ build:
 build-app:
     npm run tauri build -- --bundles app
 
-# Build a universal (Apple Silicon and Intel) .app and .dmg in dist-mac/ (macOS)
+# Build an Apple Silicon .app and .dmg in dist-mac/ (macOS)
 [macos]
 dmg:
-    for t in aarch64-apple-darwin x86_64-apple-darwin universal-apple-darwin; do test -f src-tauri/binaries/stockfish-$t || node scripts/fetch-stockfish.mjs $t; done
-    npm run tauri build -- --target universal-apple-darwin --bundles app,dmg
+    test -f src-tauri/binaries/stockfish-aarch64-apple-darwin || node scripts/fetch-stockfish.mjs aarch64-apple-darwin
+    npm run tauri build -- --target aarch64-apple-darwin --bundles app,dmg
     rm -rf dist-mac && mkdir dist-mac
-    cp -R "src-tauri/target/universal-apple-darwin/release/bundle/macos/Chess Opening Trainer.app" dist-mac/
-    cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg dist-mac/
+    cp -R "src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Chess Opening Trainer.app" dist-mac/
+    cp src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg dist-mac/
     @ls -1 dist-mac
 
 # Build the web assets only
