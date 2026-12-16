@@ -32,3 +32,9 @@ lto = true
 opt-level = 3
 panic = "abort"
 strip = true
+
+# Proc macros and build scripts run on the build machine. Stripping them makes
+# dylibs that dyld refuses to load ("mis-aligned LINKEDIT string pool") with
+# the Xcode installed on 2026-12-14, and nothing from them ships in the app.
+[profile.release.build-override]
+strip = false
