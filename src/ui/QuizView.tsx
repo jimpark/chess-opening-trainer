@@ -15,7 +15,7 @@ import {
   userMove,
   type QuizState,
 } from "../core/quiz";
-import { doneLeafCount, pathTo, subtreeDone } from "../core/study";
+import { doneLeafCount, nodeAt, pathTo, subtreeDone } from "../core/study";
 import { Board } from "./Board";
 import { arrow, circle, MoveList, PositionTitle } from "./common";
 import { lossInPawns, PvMoves, useAnalysis } from "./engineView";
@@ -41,14 +41,20 @@ interface Props {
   rep: RepertoireState;
   /** In a review, the lines to play. Only positions that already have cards are graded. */
   review?: ReviewPlan;
+  /** Moves of the position to start at, in UCI. The start position when undefined. */
+  startUcis?: readonly string[];
+  /** Called with the moves of each position shown. */
+  onPosition?: (ucis: readonly string[]) => void;
   /** Opens a position, as UCI moves from the start, in Explore. */
   onExplore: (ucis: string[], orientation: "white" | "black") => void;
 }
 
-export function QuizView({ book, rep, review, onExplore }: Props) {
+export function QuizView({ book, rep, review, startUcis, onPosition, onExplore }: Props) {
   const { tree, color } = rep;
   const [s, setS] = useState<QuizState>(() =>
-    review ? startQuiz(tree, color, review.targets[0]) : { ...startQuiz(tree, color), done: rep.completed },
+    review
+      ? startQuiz(tree, color, review.targets[0])
+      : { ...startQuiz(tree, color), nodeId: nodeAt(tree, startUcis ?? []).id, done: rep.completed },
   );
   const [lineIndex, setLineIndex] = useState(0);
   const [auto, setAuto] = useState(false);
@@ -65,6 +71,7 @@ export function QuizView({ book, rep, review, onExplore }: Props) {
   useEffect(() => setPreview(undefined), [s]);
 
   const node = tree.nodes[s.nodeId];
+  useEffect(() => onPosition?.(node.ucis), [node, onPosition]);
   const turn = turnOf(tree, s);
   const pos = useMemo(() => replay(node.ucis)!, [node]);
   const info = useMemo(() => explore(book, node.ucis)!, [book, node]);

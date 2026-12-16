@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Color } from "chessops/types";
 import type { OpeningBook } from "../core/book";
 import { countCards } from "../core/review";
@@ -32,6 +32,13 @@ interface Props {
 
 export function StudyView({ book, db, selection, onSelect, onImported, active, onExplore }: Props) {
   const [color, setColor] = useState<Color>(selection?.color ?? "white");
+  // Kept here so switching color, which remounts Study, stays in the same mode.
+  const [mode, setMode] = useState<Mode>("learn");
+  // Each mode's current moves, so switching color continues from the same positions.
+  const positions = useRef<Record<Mode, readonly string[]>>({ learn: [], quiz: [] });
+  const onPosition = useCallback((m: Mode, ucis: readonly string[]) => {
+    positions.current[m] = ucis;
+  }, []);
   const [importing, setImporting] = useState(false);
   if (importing && db) {
     return (
@@ -47,7 +54,11 @@ export function StudyView({ book, db, selection, onSelect, onImported, active, o
         db={db}
         color={color}
         onColor={setColor}
-        onPick={(family) => onSelect({ family, color })}
+        onPick={(family) => {
+          setMode("learn");
+          positions.current = { learn: [], quiz: [] };
+          onSelect({ family, color });
+        }}
         onImport={() => setImporting(true)}
         active={active}
       />
@@ -59,6 +70,14 @@ export function StudyView({ book, db, selection, onSelect, onImported, active, o
       book={book}
       db={db}
       selection={selection}
+      mode={mode}
+      onMode={setMode}
+      startUcis={positions.current}
+      onPosition={onPosition}
+      onColor={(c) => {
+        setColor(c);
+        onSelect({ family: selection.family, color: c });
+      }}
       onChange={() => onSelect(undefined)}
       active={active}
       onExplore={onExplore}
@@ -70,6 +89,11 @@ function Study({
   book,
   db,
   selection,
+  mode,
+  onMode,
+  startUcis,
+  onPosition,
+  onColor,
   onChange,
   active,
   onExplore,
@@ -77,11 +101,19 @@ function Study({
   book: OpeningBook;
   db: Db | undefined;
   selection: Selection;
+  mode: Mode;
+  onMode: (m: Mode) => void;
+  /** Each mode's moves to start at, in UCI. */
+  startUcis: Readonly<Record<Mode, readonly string[]>>;
+  onPosition: (m: Mode, ucis: readonly string[]) => void;
+  /** Studies the same opening with the other color. */
+  onColor: (c: Color) => void;
   onChange: () => void;
   active: boolean;
   onExplore: (ucis: string[], orientation: "white" | "black") => void;
 }) {
-  const [mode, setMode] = useState<Mode>("learn");
+  const onLearnPosition = useCallback((ucis: readonly string[]) => onPosition("learn", ucis), [onPosition]);
+  const onQuizPosition = useCallback((ucis: readonly string[]) => onPosition("quiz", ucis), [onPosition]);
   const rep = useRepertoire(book, db, selection.family, selection.color);
   // A review in the Review tab can change this opening's cards while Study is hidden.
   const { reloadCards } = rep;
@@ -97,12 +129,24 @@ function Study({
     <div className="study">
       <div className="study-bar">
         <strong>{rep.tree.family}</strong>
-        <span className="muted">as {selection.color === "white" ? "White" : "Black"}</span>
+        <span className="muted">as</span>
+        <div className="segmented" role="group" aria-label="Color">
+          {(["white", "black"] as const).map((c) => (
+            <button
+              key={c}
+              className={selection.color === c ? "on" : ""}
+              aria-pressed={selection.color === c}
+              onClick={() => selection.color !== c && onColor(c)}
+            >
+              {c === "white" ? "White" : "Black"}
+            </button>
+          ))}
+        </div>
         <div className="segmented">
-          <button className={mode === "learn" ? "on" : ""} onClick={() => setMode("learn")}>
+          <button className={mode === "learn" ? "on" : ""} onClick={() => onMode("learn")}>
             Learn
           </button>
-          <button className={mode === "quiz" ? "on" : ""} onClick={() => setMode("quiz")}>
+          <button className={mode === "quiz" ? "on" : ""} onClick={() => onMode("quiz")}>
             Quiz
           </button>
         </div>
@@ -125,12 +169,20 @@ function Study({
               rep={rep}
               db={db}
               active={active && mode === "learn"}
-              onQuiz={() => setMode("quiz")}
+              onQuiz={() => onMode("quiz")}
+              startUcis={startUcis.learn}
+              onPosition={onLearnPosition}
               onExplore={onExplore}
             />
           </div>
           <div className="mode-pane" hidden={mode !== "quiz"}>
-            <QuizView book={book} rep={rep} onExplore={onExplore} />
+            <QuizView
+              book={book}
+              rep={rep}
+              startUcis={startUcis.quiz}
+              onPosition={onQuizPosition}
+              onExplore={onExplore}
+            />
           </div>
         </>
       )}

@@ -19,6 +19,7 @@ import {
   nearestOpenBranch,
   nearestOpenPosition,
   nextMoves,
+  nodeAt,
   pathTo,
   sortFamilies,
   type FamilySort,
@@ -36,6 +37,13 @@ function sampleBook(): OpeningBook {
 }
 
 describe("study tree", () => {
+  it("finds the node reached by moves, stopping where the tree has no such move", () => {
+    const tree = buildStudyTree(sampleBook(), "Italian Game");
+    expect(nodeAt(tree, ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"]).san).toBe("Bc5");
+    expect(nodeAt(tree, ["e2e4", "e7e5", "g1f3", "b8c6", "d2d4"]).san).toBe("Nc6");
+    expect(nodeAt(tree, [])).toBe(tree.root);
+  });
+
   it("lists families by line count", () => {
     expect(families(sampleBook()).map((f) => [f.name, f.lineCount])).toEqual([
       ["Italian Game", 4],

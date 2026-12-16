@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DrawShape } from "chessground/draw";
 import { replay, type OpeningBook } from "../core/book";
 import { explore } from "../core/explore";
-import { doneLeafCount, nearestOpenPosition, nextMoves, pathTo, subtreeDone } from "../core/study";
+import { doneLeafCount, nearestOpenPosition, nextMoves, nodeAt, pathTo, subtreeDone } from "../core/study";
 import { Board } from "./Board";
 import { arrow, formatMoves, MoveList, PositionTitle } from "./common";
 import type { RepertoireState } from "./useRepertoire";
@@ -18,19 +18,24 @@ interface Props {
   /** False while Quiz or another tab is shown; keys are then ignored. */
   active: boolean;
   onQuiz: () => void;
+  /** Moves of the position to start at, in UCI. The start position when undefined. */
+  startUcis?: readonly string[];
+  /** Called with the moves of each position shown. */
+  onPosition?: (ucis: readonly string[]) => void;
   /** Opens a position, as UCI moves from the start, in Explore. */
   onExplore: (ucis: string[], orientation: "white" | "black") => void;
 }
 
 /** Walks through every line of an opening. The user picks the branch at each fork. */
-export function LearnView({ book, rep, db, active, onQuiz, onExplore }: Props) {
+export function LearnView({ book, rep, db, active, onQuiz, startUcis, onPosition, onExplore }: Props) {
   const { tree, color, seen, markLine } = rep;
-  const [nodeId, setNodeId] = useState(tree.root.id);
+  const [nodeId, setNodeId] = useState(() => nodeAt(tree, startUcis ?? []).id);
   const [hovered, setHovered] = useState<number | undefined>();
   /** Set after following a transposed move: the move order the user had played. */
   const [transposedFrom, setTransposedFrom] = useState<string[] | undefined>();
 
   const node = tree.nodes[nodeId];
+  useEffect(() => onPosition?.(node.ucis), [node, onPosition]);
   const pos = useMemo(() => replay(node.ucis)!, [node]);
   const info = useMemo(() => explore(book, node.ucis)!, [book, node]);
   // The node's own moves plus moves other move orders play from this position.

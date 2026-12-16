@@ -123,6 +123,17 @@ export function nameOf(node: StudyNode): string | undefined {
   return undefined;
 }
 
+/** The node reached by `ucis` from the root, or the deepest node on the way if a move is missing. */
+export function nodeAt(tree: StudyTree, ucis: readonly string[]): StudyNode {
+  let node = tree.root;
+  for (const uci of ucis) {
+    const child = node.children.find((c) => c.ucis.at(-1) === uci);
+    if (!child) break;
+    node = child;
+  }
+  return node;
+}
+
 /** Nodes from the first move to `node`, inclusive. Empty at the root. */
 export function pathTo(node: StudyNode): StudyNode[] {
   const path: StudyNode[] = [];
