@@ -23,7 +23,7 @@ target them.
 | Opening data        | Lichess `chess-openings` dataset (CC0), plus PGN import                                                                  |
 | Storage             | Opening book: in memory, built from bundled TSVs at startup. User data: SQLite through `tauri-plugin-sql`. Offline only. |
 | Spaced repetition   | FSRS through `ts-fsrs` 6 (MIT)                                                                                           |
-| Engine              | Stockfish 19, bundled as a Tauri sidecar, UCI over stdin/stdout                                                          |
+| Engine              | Stockfish 19, compiled into the app (a sidecar process on Windows), UCI as text lines                                    |
 | Project license     | GPL-3.0 (changed from MIT; see Licensing)                                                                                |
 | Tests               | Vitest for TypeScript core logic, `cargo test` for the Rust side                                                         |
 
@@ -358,21 +358,35 @@ Not done: resetting a card or a repertoire, and a setting for target retention.
 
 ## Engine
 
-Stockfish 19 runs as a separate process. The Rust side only starts it and passes lines; the UCI
-protocol lives in TypeScript (`src/core/uci.ts`), so a WebAssembly build of Stockfish can reuse
-it for web.
+Stockfish 19 runs inside the app process on its own thread, except on Windows, where it runs as
+a sidecar process. The Rust side only starts it and passes lines; the UCI protocol lives in
+TypeScript (`src/core/uci.ts`), so a WebAssembly build of Stockfish can reuse it for web.
 
-- **Binaries.** `npm run fetch-stockfish` downloads the official release for the host (or for
-  the target triples given as arguments), checks its SHA-256, and installs it as
-  `src-tauri/binaries/stockfish-<target triple>`. On macOS it extracts the target architecture
-  from the universal binary with `lipo`. The binaries are not committed. `tauri dev` and
-  `tauri build` run the script first. Each binary is about 100 MB because the network is
-  embedded; the macOS app bundle is 101 MB. Stockfish's license ships in the bundle as
-  `licenses/stockfish-COPYING.txt`.
-- **Rust** (`src-tauri/src/lib.rs`). One command, `engine_send(line)`, starts the sidecar on
-  first use and writes the line to its stdin. Each stdout line is emitted as an `engine-line`
-  event; `engine-exit` reports that the process ended, and the next command restarts it. The
-  app kills the process on exit.
+In-process, the same code serves the Mac DMG, the Mac App Store (no sandboxed helper to sign)
+and iOS, which does not allow an app to start another process.
+
+- **Source.** `npm run fetch-stockfish` downloads the `sf_19` source archive and the network it
+  names (`nn-1a298aa575a0.nnue`, 98 MB, from tests.stockfishchess.org with a GitHub mirror),
+  checks both SHA-256s, and installs them in `src-tauri/stockfish/`. Not committed. `tauri dev`
+  and `tauri build` run the script first.
+- **Build** (`src-tauri/build.rs`). The `cc` crate compiles Stockfish's sources, without
+  `main.cpp`, plus `src-tauri/engine/bridge.cpp` into a static library, with the flags of the
+  Makefile's ARCH: `apple-silicon` (NEON with dot product) on macOS, `armv8` on iOS. incbin
+  embeds the network, so the app binary is about 100 MB. C++ is compiled at `-O3` in debug
+  builds too. Windows is skipped: incbin does not work with MSVC.
+- **Bridge** (`engine/bridge.cpp`, `src/stockfish.rs`). `sf_run` repeats Stockfish's `main()`
+  with `std::cin` and `std::cout` pointed at in-memory buffers: `sf_send` queues a command line,
+  and each output line goes to a Rust callback. One engine at a time, since Stockfish keeps
+  state in globals and the streams are process-wide. Stockfish calls `exit()` on a few fatal
+  errors (a thread or memory it cannot get, a bad NUMA setting), which now ends the app.
+- **Binaries.** With no arguments the script also installs the official release binary for the
+  host as `src-tauri/binaries/stockfish-<target triple>`: the Windows sidecar, and elsewhere the
+  engine for the browser dev server and `uci.test.ts`. Stockfish's license ships in the bundle
+  as `licenses/stockfish-COPYING.txt`.
+- **Rust** (`src-tauri/src/lib.rs`). One command, `engine_send(line)`, starts the engine on first
+  use and sends it the line. Each output line is emitted as an `engine-line` event;
+  `engine-exit` reports that the engine stopped, and the next command starts a new one. On exit
+  the app sends `quit` and waits for the engine thread (on Windows it kills the process).
 - **TypeScript.** `UciSession` sends `uci`, sets `Threads` (half the cores) and `Hash` (128 MB),
   and waits for `readyok`. `analyze(fen, {depth, multipv, searchmoves})` returns the lines with
   scores converted to White's point of view, and reports progress after each depth. Starting a
@@ -399,8 +413,10 @@ src/
                node:sqlite adapter for tests and the dev server (nodeDb.ts)
   ui/          React components: board, move panel, search, mode screens, engine views
 src-tauri/
-  src/         engine process management, Tauri commands
-  binaries/    Stockfish sidecars, installed by scripts/fetch-stockfish.mjs (not committed)
+  src/         engine management, Tauri commands
+  engine/      bridge.cpp: runs Stockfish in-process
+  stockfish/   Stockfish source and network (not committed)
+  binaries/    Stockfish release binaries (not committed)
 data/
   lichess/     Lichess TSVs at a pinned commit, CC0
 ```
@@ -412,8 +428,8 @@ without the app shell.
 
 - Web: replace the Tauri `Storage` implementation with `sqlite-wasm` on OPFS and the `Engine`
   implementation with Stockfish WASM. Multi-threaded WASM needs COOP/COEP headers.
-- Mobile: Tauri 2 builds for iOS and Android. iOS does not allow spawning a sidecar process, so
-  Stockfish would be linked into the app as a library. This is the largest unknown for mobile.
+- Mobile: Tauri 2 builds for iOS and Android. Stockfish is already linked into the app, which
+  iOS requires. Not yet built or tested for iOS.
 
 ## Out of scope for v1
 

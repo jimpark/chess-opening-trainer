@@ -8,3 +8,6 @@
 
 # Stockfish sidecars, installed by scripts/fetch-stockfish.mjs
 /binaries/
+
+# Stockfish source and network, installed by scripts/fetch-stockfish.mjs
+/stockfish/

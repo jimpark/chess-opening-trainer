@@ -1,19 +1,40 @@
 #!/usr/bin/env node
-// Downloads the pinned Stockfish release and installs it as a Tauri sidecar in
-// src-tauri/binaries/stockfish-<target triple>[.exe].
+// Downloads the pinned Stockfish release.
+//
+// Source: src-tauri/stockfish/ holds the source and its network, which build.rs compiles into
+// the app on every platform but Windows.
+//
+// Binaries: src-tauri/binaries/stockfish-<target triple>[.exe]. Windows bundles one as a
+// sidecar. Elsewhere, the binary serves the browser dev server (vite.config.ts) and uci.test.ts.
 //
 // Usage: node scripts/fetch-stockfish.mjs [target-triple ...]
-// With no arguments, installs the binary for the host's Rust target triple.
+// With no arguments, installs the source, if missing, and the binary for the host's Rust target
+// triple. With target triples, installs only those binaries.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const VERSION = "sf_19";
 const BASE = `https://github.com/official-stockfish/Stockfish/releases/download/${VERSION}`;
+
+const SOURCE = {
+  url: `https://github.com/official-stockfish/Stockfish/archive/refs/tags/${VERSION}.tar.gz`,
+  sha256: "519b653d0d1ffb96531d982ccbe5c6a19425e8388e0e3c2f70f34b424ab32d76",
+};
+
+/** The network named by EvalFileDefaultName in the source's evaluate.h, with mirrors in order. */
+const NETWORK = {
+  file: "nn-1a298aa575a0.nnue",
+  sha256: "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+  urls: [
+    "https://tests.stockfishchess.org/api/nn/nn-1a298aa575a0.nnue",
+    "https://github.com/official-stockfish/networks/raw/master/nn-1a298aa575a0.nnue",
+  ],
+};
 
 /** Release asset, SHA-256, and binary name inside the archive, per Rust target triple. */
 const ASSETS = {
@@ -43,6 +64,7 @@ const ASSETS = {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "src-tauri", "binaries");
+const sourceDir = join(root, "src-tauri", "stockfish");
 
 function hostTriple() {
   const out = execFileSync("rustc", ["-vV"], { encoding: "utf8" });
@@ -60,6 +82,53 @@ function findFile(dir, name) {
   return undefined;
 }
 
+/** Downloads `url` and checks its SHA-256. */
+async function download(url, sha256) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(300_000) });
+  if (!res.ok) throw new Error(`Download failed: ${res.status} ${res.statusText}`);
+  const data = Buffer.from(await res.arrayBuffer());
+  const digest = createHash("sha256").update(data).digest("hex");
+  if (digest !== sha256) throw new Error(`SHA-256 mismatch for ${url}: ${digest}`);
+  return data;
+}
+
+async function installSource() {
+  const network = join(sourceDir, "src", NETWORK.file);
+  if (existsSync(network) && existsSync(join(sourceDir, "src", "uci.cpp"))) {
+    console.log("Stockfish source is already installed");
+    return;
+  }
+  const work = mkdtempSync(join(tmpdir(), "stockfish-"));
+  try {
+    console.log(`Downloading ${SOURCE.url}`);
+    const archive = join(work, "source.tar.gz");
+    writeFileSync(archive, await download(SOURCE.url, SOURCE.sha256));
+    execFileSync("tar", ["-xf", archive, "-C", work]);
+    const top = join(work, `Stockfish-${VERSION}`);
+
+    let net;
+    for (const url of NETWORK.urls) {
+      try {
+        console.log(`Downloading ${url}`);
+        net = await download(url, NETWORK.sha256);
+        break;
+      } catch (e) {
+        console.log(`  ${e.message}`);
+      }
+    }
+    if (!net) throw new Error(`Could not download ${NETWORK.file}`);
+    writeFileSync(join(top, "src", NETWORK.file), net);
+
+    rmSync(sourceDir, { recursive: true, force: true });
+    mkdirSync(sourceDir, { recursive: true });
+    cpSync(join(top, "src"), join(sourceDir, "src"), { recursive: true });
+    copyFileSync(join(top, "Copying.txt"), join(sourceDir, "Copying.txt"));
+    console.log(`Installed ${sourceDir}`);
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+}
+
 async function install(triple) {
   const asset = ASSETS[triple];
   if (!asset) throw new Error(`No Stockfish asset for ${triple}. Known: ${Object.keys(ASSETS).join(", ")}`);
@@ -69,14 +138,8 @@ async function install(triple) {
   const work = mkdtempSync(join(tmpdir(), "stockfish-"));
   try {
     console.log(`Downloading ${asset.file}`);
-    const res = await fetch(`${BASE}/${asset.file}`);
-    if (!res.ok) throw new Error(`Download failed: ${res.status} ${res.statusText}`);
-    const data = Buffer.from(await res.arrayBuffer());
-    const digest = createHash("sha256").update(data).digest("hex");
-    if (digest !== asset.sha256) throw new Error(`SHA-256 mismatch for ${asset.file}: ${digest}`);
-
     const archive = join(work, asset.file);
-    writeFileSync(archive, data);
+    writeFileSync(archive, await download(`${BASE}/${asset.file}`, asset.sha256));
     // bsdtar on macOS and Windows 10+ extracts both .tar.gz and .zip.
     execFileSync("tar", ["-xf", archive, "-C", work]);
 
@@ -88,7 +151,6 @@ async function install(triple) {
     } else {
       copyFileSync(binary, dest);
     }
-    copyFileSync(findFile(work, "Copying.txt"), join(outDir, "stockfish-COPYING.txt"));
     console.log(`Installed ${dest}`);
   } finally {
     rmSync(work, { recursive: true, force: true });
@@ -96,6 +158,7 @@ async function install(triple) {
 }
 
 const targets = process.argv.slice(2);
+if (targets.length === 0) await installSource();
 for (const triple of targets.length > 0 ? targets : [hostTriple()]) {
   const ext = triple.includes("windows") ? ".exe" : "";
   if (targets.length === 0 && existsSync(join(outDir, `stockfish-${triple}${ext}`))) {

@@ -11,7 +11,7 @@ install:
     npm ci
     npm run fetch-stockfish
 
-# Install Stockfish for the given Rust target triples (default: this machine)
+# Install Stockfish binaries for the given Rust target triples (default: the source, and the binary for this machine)
 stockfish *targets:
     node scripts/fetch-stockfish.mjs {{targets}}
 
@@ -72,7 +72,6 @@ build-app:
 # Build an Apple Silicon .app and .dmg in dist-mac/ (macOS)
 [macos]
 dmg:
-    test -f src-tauri/binaries/stockfish-aarch64-apple-darwin || node scripts/fetch-stockfish.mjs aarch64-apple-darwin
     npm run tauri build -- --target aarch64-apple-darwin --bundles app,dmg
     rm -rf dist-mac && mkdir dist-mac
     cp -R "src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Chess Opening Trainer.app" dist-mac/

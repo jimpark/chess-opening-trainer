@@ -10,7 +10,7 @@ Requires Node 22 and Rust.
 
 ```sh
 npm install
-npm run fetch-stockfish   # download Stockfish for this machine (tauri dev/build also run it)
+npm run fetch-stockfish   # download Stockfish source and binary (tauri dev/build also run it)
 npm run tauri dev         # run the app
 npm run dev               # run the UI in a browser at http://localhost:1420, engine included
 npm test                  # core logic tests; the Stockfish test runs if the binary is present
