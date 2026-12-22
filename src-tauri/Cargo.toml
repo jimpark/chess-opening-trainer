@@ -1,7 +1,7 @@
 [package]
-name = "chess-opening-trainer"
+name = "chess-trainer"
 version = "0.1.0"
-description = "Chess opening trainer"
+description = "Chess trainer"
 license = "GPL-3.0-or-later"
 edition = "2024"
 
@@ -11,7 +11,7 @@ edition = "2024"
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
-name = "chess_opening_trainer_lib"
+name = "chess_trainer_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

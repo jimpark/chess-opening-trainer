@@ -1,4 +1,4 @@
-Chess piece sets bundled with Chess Opening Trainer
+Chess piece sets bundled with Chess Trainer
 ===================================================
 
 All files in pieces/ are copied unchanged from https://github.com/lichess-org/lila, directory

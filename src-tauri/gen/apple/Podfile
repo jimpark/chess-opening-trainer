@@ -1,13 +1,13 @@
 # Uncomment the next line to define a global platform for your project
 
-target 'chess-opening-trainer_iOS' do
+target 'chess-trainer_iOS' do
 platform :ios, '15.0'
-  # Pods for chess-opening-trainer_iOS
+  # Pods for chess-trainer_iOS
 end
 
-target 'chess-opening-trainer_macOS' do
+target 'chess-trainer_macOS' do
 platform :osx, '11.0'
-  # Pods for chess-opening-trainer_macOS
+  # Pods for chess-trainer_macOS
 end
 
 # Delete the deployment target for iOS and macOS, causing it to be inherited from the Podfile

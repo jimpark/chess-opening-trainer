@@ -63,7 +63,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function query(fen) {
   const params = new URLSearchParams({ fen, moves: "0", topGames: "0", recentGames: "0" });
   if (source === "lichess") params.set("variant", "standard");
-  const headers = { "User-Agent": "chess-opening-trainer build script" };
+  const headers = { "User-Agent": "chess-trainer build script" };
   if (token) headers.Authorization = `Bearer ${token}`;
   for (;;) {
     const res = await fetch(`${endpoint}?${params}`, { headers });

@@ -1,4 +1,4 @@
-# Chess Opening Trainer
+# Chess Trainer
 
 Desktop app for macOS and Windows that teaches chess openings as White and Black, then quizzes
 the user on the book moves. Built with Tauri 2, React and TypeScript. See

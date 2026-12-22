@@ -1,4 +1,4 @@
-# Chess Opening Trainer tasks. Run `just` to list them.
+# Chess Trainer tasks. Run `just` to list them.
 
 set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
 
@@ -74,7 +74,7 @@ build-app:
 dmg:
     npm run tauri build -- --target aarch64-apple-darwin --bundles app,dmg
     rm -rf dist-mac && mkdir dist-mac
-    cp -R "src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Chess Opening Trainer.app" dist-mac/
+    cp -R "src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Chess Trainer.app" dist-mac/
     cp src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg dist-mac/
     @ls -1 dist-mac
 
@@ -104,7 +104,7 @@ release profile="notary":
     echo "Signing with the Developer ID Application certificate $identity, valid until $(date -r "$latest" +%Y-%m-%d)"
     # Tauri signs the .app and .dmg and warns that it skips notarization, which follows here.
     APPLE_SIGNING_IDENTITY="$identity" just dmg
-    app="dist-mac/Chess Opening Trainer.app"
+    app="dist-mac/Chess Trainer.app"
     dmg=$(ls dist-mac/*.dmg)
     result=$(mktemp)
     xcrun notarytool submit "$dmg" --keychain-profile "{{profile}}" --wait --output-format plist > "$result"
@@ -133,8 +133,8 @@ build-web:
 # Build the .app and copy it to /Applications (macOS)
 [macos]
 install-app: build-app
-    rm -rf "/Applications/Chess Opening Trainer.app"
-    cp -R "src-tauri/target/release/bundle/macos/Chess Opening Trainer.app" /Applications/
+    rm -rf "/Applications/Chess Trainer.app"
+    cp -R "src-tauri/target/release/bundle/macos/Chess Trainer.app" /Applications/
 
 # Build the installer and run it (Windows)
 [windows]

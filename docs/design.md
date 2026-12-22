@@ -1,4 +1,4 @@
-# Chess Opening Trainer: Design
+# Chess Trainer: Design
 
 Status: milestone 5 complete, 2026-11-20
 
@@ -154,6 +154,8 @@ All SQL goes through a two-method `Db` interface (`execute`, `select`, `?` place
 
 - In the app: `@tauri-apps/plugin-sql`, file `trainer.db` in the app config directory
   (`~/Library/Application Support/com.jimpark.chess-opening-trainer` on macOS).
+  The bundle identifier keeps the app's first name, Chess Opening Trainer: a new identifier would
+  start with an empty database.
 - In a browser on the dev server: the Vite bridge runs the same SQL with `node:sqlite` on
   `.dev-data/trainer.db`.
 - In tests: `node:sqlite` in memory.

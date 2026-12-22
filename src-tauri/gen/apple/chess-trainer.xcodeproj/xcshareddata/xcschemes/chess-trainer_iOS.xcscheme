@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "C5E13DC25D646114885A540F"
-               BuildableName = "Chess Opening Trainer.app"
-               BlueprintName = "chess-opening-trainer_iOS"
-               ReferencedContainer = "container:chess-opening-trainer.xcodeproj">
+               BuildableName = "Chess Trainer.app"
+               BlueprintName = "chess-trainer_iOS"
+               ReferencedContainer = "container:chess-trainer.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -32,9 +32,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C5E13DC25D646114885A540F"
-            BuildableName = "Chess Opening Trainer.app"
-            BlueprintName = "chess-opening-trainer_iOS"
-            ReferencedContainer = "container:chess-opening-trainer.xcodeproj">
+            BuildableName = "Chess Trainer.app"
+            BlueprintName = "chess-trainer_iOS"
+            ReferencedContainer = "container:chess-trainer.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <EnvironmentVariables>
@@ -67,9 +67,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C5E13DC25D646114885A540F"
-            BuildableName = "Chess Opening Trainer.app"
-            BlueprintName = "chess-opening-trainer_iOS"
-            ReferencedContainer = "container:chess-opening-trainer.xcodeproj">
+            BuildableName = "Chess Trainer.app"
+            BlueprintName = "chess-trainer_iOS"
+            ReferencedContainer = "container:chess-trainer.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <EnvironmentVariables>
@@ -96,9 +96,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C5E13DC25D646114885A540F"
-            BuildableName = "Chess Opening Trainer.app"
-            BlueprintName = "chess-opening-trainer_iOS"
-            ReferencedContainer = "container:chess-opening-trainer.xcodeproj">
+            BuildableName = "Chess Trainer.app"
+            BlueprintName = "chess-trainer_iOS"
+            ReferencedContainer = "container:chess-trainer.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <EnvironmentVariables>
