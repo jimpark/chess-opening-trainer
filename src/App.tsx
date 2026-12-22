@@ -7,12 +7,13 @@ import { findPosition } from "./core/explore";
 import { ExploreView, type ExploreRequest } from "./ui/ExploreView";
 import { SetupView, type SetupRequest } from "./ui/SetupView";
 import { ReviewView } from "./ui/ReviewView";
+import { SkinsView } from "./ui/SkinsView";
 import { StudyView, type Selection } from "./ui/StudyView";
 import "./App.css";
 
 const book = lichessBook();
 
-type Tab = "study" | "review" | "explore" | "setup";
+type Tab = "study" | "review" | "explore" | "setup" | "skins";
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("study");
@@ -73,6 +74,7 @@ export default function App() {
         {tabButton("review", "Review")}
         {tabButton("explore", "Explore")}
         {tabButton("setup", "Setup")}
+        {tabButton("skins", "Skins")}
         {!db && <span className="muted nav-note">Progress is not saved: no database</span>}
       </nav>
       <main key={bookVersion}>
@@ -109,6 +111,9 @@ export default function App() {
         <div className="tab-pane" hidden={tab !== "setup"}>
           <SetupView active={tab === "setup"} request={setupRequest} onAnalyze={analyzeSetup} />
         </div>
+        <div className="tab-pane" hidden={tab !== "skins"}>
+          <SkinsView />
+        </div>
       </main>
     </div>
   );
@@ -140,6 +145,12 @@ function TabIcon({ tab }: { tab: Tab }) {
       <>
         <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
         <path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17" />
+      </>
+    ),
+    skins: (
+      <>
+        <path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2 0-1.5-.5-3 1.5-3H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z" />
+        <path d="M7.5 12h.01M9.5 8h.01M14.5 8h.01" />
       </>
     ),
   };

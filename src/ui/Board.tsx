@@ -9,8 +9,8 @@ import { chessgroundDests } from "chessops/compat";
 import { parseSquare } from "chessops/util";
 import { normalizeUci } from "../core/book";
 import "chessground/assets/chessground.base.css";
+// Square highlights. The board colors and piece images come from the skin (skins.ts).
 import "chessground/assets/chessground.brown.css";
-import "chessground/assets/chessground.cburnett.css";
 
 export interface BoardProps {
   pos: Position;

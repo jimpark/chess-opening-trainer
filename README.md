@@ -23,4 +23,5 @@ just release              # the same, signed with your Developer ID and notarize
 
 GPL-3.0-or-later. Opening data from
 [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), CC0. Engine:
-[Stockfish](https://stockfishchess.org), GPL-3.0.
+[Stockfish](https://stockfishchess.org), GPL-3.0. Piece sets: see
+[src/skins/LICENSES.txt](src/skins/LICENSES.txt).

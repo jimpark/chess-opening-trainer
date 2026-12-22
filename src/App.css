@@ -818,6 +818,71 @@ button.delete.confirm {
   margin: 8px 0 0;
 }
 
+/* Skins */
+
+.skins {
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skin-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.skin-options.boards {
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+}
+
+.skin-options button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  text-align: left;
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+.skin-options button.on {
+  background: var(--current);
+  border-color: var(--accent);
+}
+
+/* Six by two squares cut from the 8 by 8 board image. */
+.skin-pieces {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  width: 100%;
+  aspect-ratio: 3;
+  background-size: calc(100% * 8 / 6) auto;
+}
+
+.skin-pieces img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.skin-board {
+  width: 100%;
+  aspect-ratio: 1;
+  background-size: cover;
+}
+
+.skin-name {
+  font-weight: 600;
+}
+
+.skin-credit {
+  font-size: 12px;
+}
+
 /* Phones and tablets. The mockups are in the design canvas linked from docs/design.md (Mobile). */
 
 .tab-icon {
@@ -980,7 +1045,7 @@ button.delete.confirm {
   .tabs {
     order: 1;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0;
     padding: 6px 0 calc(4px + env(safe-area-inset-bottom));
     border-bottom: none;

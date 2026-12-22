@@ -209,6 +209,21 @@ The Setup tab builds a position by hand (`src/ui/SetupView.tsx`, rules in `src/c
 - Clear removes every piece and turns castling rights back to automatic.
 - The board is not saved when the app quits, and a PGN import resets it, as it resets Explore.
 
+## Skins
+
+The Skins tab (`src/ui/SkinsView.tsx`) sets the piece set and the board colors for every board and
+the Setup palette. The choice is kept in browser storage.
+
+- `applySkin` in `src/ui/skins.ts` writes one `<style>` element with the board image and the twelve
+  piece images. `main.tsx` calls it before the first render.
+- The seven piece sets are SVG files from the Lichess repository in `src/skins/pieces/`. Sources and
+  licenses are in `src/skins/LICENSES.txt`, which ships in the bundle as `licenses/piece-sets.txt`.
+  To add a set, add its twelve files, its entry in `PIECE_SETS` and its license. The license must be
+  compatible with GPL-3.0, which excludes the CC BY-NC-SA sets on Lichess.
+- Board colors are light and dark pairs in `BOARDS`, drawn as a generated SVG.
+- Skins from chessskins.com are not used. Its terms allow them only through its own browser
+  extension.
+
 ## Modes
 
 ### Explore
