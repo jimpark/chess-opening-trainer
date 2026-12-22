@@ -904,6 +904,10 @@ button.secondary {
 
 .families.mates .count {
   flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
 }
 
 .mate-legend {

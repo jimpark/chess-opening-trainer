@@ -1,4 +1,8 @@
+import counts from "../data/mates/counts.json";
 import { parsePuzzles, type MatePuzzle } from "./core/mates";
+
+/** Puzzles of each pattern in the whole Lichess database, from data/mates/counts.json. */
+export const patternCounts: Readonly<Record<string, number>> = counts;
 
 let puzzles: Promise<MatePuzzle[]> | undefined;
 

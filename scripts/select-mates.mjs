@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Selects practice puzzles for each mating pattern from the Lichess puzzle database (CC0) and
-// writes data/mates/puzzles.tsv. The app reads that file; it makes no network calls.
+// writes data/mates/puzzles.tsv. It also counts every puzzle of each pattern, as a measure of how
+// common the pattern is, in data/mates/counts.json. The app reads these files; it makes no network
+// calls.
 //
 // Lichess tags each puzzle with its patterns. Of the well-rated, much-played puzzles of a pattern,
 // the script takes up to PER_PATTERN, with a share for each mate length so that long mates appear
@@ -23,11 +25,14 @@ const FILL = [1, 2, 0, 3];
 
 /** Pattern tag to puzzles, by mate length bucket. */
 const pools = new Map();
+/** Pattern tag to the number of puzzles in the whole database. */
+const totals = {};
 const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
 for await (const line of lines) {
   if (!line.includes("Mate ") && !line.includes("Mate,")) continue;
   const [id, fen, moves, rating, deviation, popularity, plays, themes] = line.split(",");
   const patterns = themes.split(" ").filter((t) => t.endsWith("Mate"));
+  for (const p of patterns) totals[p] = (totals[p] ?? 0) + 1;
   const length = /mateIn(\d)/.exec(themes)?.[1];
   if (patterns.length === 0 || !length) continue;
   if (Number(popularity) < 90 || Number(deviation) > 90 || Number(plays) < 500) continue;
@@ -67,4 +72,6 @@ const rows = [...chosen.values()]
   .sort((a, b) => a.rating - b.rating || (a.id < b.id ? -1 : 1))
   .map((p) => [p.id, p.rating, p.patterns.join(" "), p.fen, p.moves].join("\t"));
 writeFileSync(join(root, "data/mates/puzzles.tsv"), ["id\trating\tpatterns\tfen\tmoves", ...rows].join("\n") + "\n");
+const counts = Object.fromEntries(Object.entries(totals).sort((a, b) => b[1] - a[1]));
+writeFileSync(join(root, "data/mates/counts.json"), JSON.stringify(counts, null, 2) + "\n");
 console.log(`${rows.length} puzzles`);

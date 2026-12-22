@@ -366,6 +366,10 @@ At the end the panel shows first-try moves out of total.
 The Mates tab (`src/ui/MatesView.tsx`, rules in `src/core/mates.ts`) lists the 19 mating patterns
 that Lichess tags.
 
+- **Order.** Most common first (the default) or by name; the choice is kept in browser storage. The
+  measure is the number of puzzles with the pattern in the whole Lichess database
+  (`data/mates/counts.json`). It is not a game frequency: Lichess makes puzzles only from positions
+  with one clear solution.
 - **Example.** Each pattern opens on the start of a forced mate that ends in it. The board holds only
   the pieces the mate needs, plus the attacker's king, which a legal position must have.
   `mates.test.ts` proves by search that the mate is forced, that the first move is the only one that
@@ -382,7 +386,7 @@ that Lichess tags.
   puzzles show in the Mates and Review tabs.
 
 `scripts/select-mates.mjs` selects the puzzles from the Lichess database download and writes
-`data/mates/puzzles.tsv` (380 KB, loaded when first needed). Each pattern gets at least 200: up to 40
+`data/mates/counts.json` and `data/mates/puzzles.tsv` (380 KB, loaded when first needed). Each pattern gets at least 200: up to 40
 mates in 1, the rest longer, spread over the ratings. Ids in the user's database must stay valid, so
 rerunning the script on a newer download removes the schedule of puzzles it no longer selects.
 

@@ -16,14 +16,16 @@ import {
   solverMove,
   solveSans,
   solveTurn,
+  sortPatterns,
   startSolve,
   type MateLine,
   type MatePattern,
   type MatePuzzle,
+  type PatternSort,
   type SolveState,
 } from "../core/mates";
 import { mateProgress, recordMate, type Db, type MateProgress } from "../core/store";
-import { matePuzzles } from "../mateData";
+import { matePuzzles, patternCounts } from "../mateData";
 import { Board } from "./Board";
 import { arrow, circle, formatMoves } from "./common";
 
@@ -138,6 +140,16 @@ export function MatesView({ db, active, reviewRequest, onAnalyze }: Props) {
   }
 }
 
+const SORT_KEY = "mates-sort";
+
+function savedSort(): PatternSort {
+  try {
+    return localStorage.getItem(SORT_KEY) === "name" ? "name" : "common";
+  } catch {
+    return "common";
+  }
+}
+
 function PatternList(props: {
   puzzles: readonly MatePuzzle[];
   progress: MateProgress;
@@ -147,6 +159,16 @@ function PatternList(props: {
   onReview: () => void;
 }) {
   const { puzzles, progress, due, onOpen, onMixed, onReview } = props;
+  const [sort, setSortState] = useState<PatternSort>(savedSort);
+  const setSort = (s: PatternSort) => {
+    setSortState(s);
+    try {
+      localStorage.setItem(SORT_KEY, s);
+    } catch {
+      // Storage is unavailable; the choice lasts until the app quits.
+    }
+  };
+  const patterns = useMemo(() => sortPatterns(patternCounts, sort), [sort]);
   const counts = useMemo(() => {
     const out = new Map<string, { solved: number; total: number }>();
     for (const p of puzzles) {
@@ -175,8 +197,19 @@ function PatternList(props: {
           </button>
         </span>
       </div>
+      <div className="sort-bar">
+        <span className="muted">Sort by</span>
+        <div className="segmented">
+          {(["common", "name"] as const).map((s) => (
+            <button key={s} className={sort === s ? "on" : ""} aria-pressed={sort === s} onClick={() => setSort(s)}>
+              {s === "common" ? "Most common" : "Name"}
+            </button>
+          ))}
+        </div>
+        <span className="muted note">Most common: puzzles with the pattern in the Lichess database</span>
+      </div>
       <ul className="families mates">
-        {MATE_PATTERNS.map((p) => {
+        {patterns.map((p) => {
           const c = counts.get(p.id);
           return (
             <li key={p.id}>
@@ -185,8 +218,13 @@ function PatternList(props: {
                   <strong>{p.name}</strong>
                   <span className="muted">{p.description}</span>
                 </span>
-                <span className="muted count" title="Puzzles solved without a mistake or hint">
-                  {c?.solved ?? 0} / {c?.total ?? 0}
+                <span className="muted count">
+                  <span title="Puzzles with this pattern in the Lichess database">
+                    {(patternCounts[p.id] ?? 0).toLocaleString("en-US")} on Lichess
+                  </span>
+                  <span title="Puzzles solved without a mistake or hint">
+                    {c?.solved ?? 0} / {c?.total ?? 0} solved
+                  </span>
                 </span>
               </button>
             </li>

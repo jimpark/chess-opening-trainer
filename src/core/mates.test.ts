@@ -18,6 +18,7 @@ import {
   solverMove,
   solveSans,
   solveTurn,
+  sortPatterns,
   startSolve,
 } from "./mates";
 
@@ -117,6 +118,18 @@ describe("bundled puzzles", () => {
     }
     expect([...counts.keys()].sort()).toEqual(MATE_PATTERNS.map((p) => p.id).sort());
     expect(Math.min(...counts.values())).toBeGreaterThanOrEqual(200);
+  });
+});
+
+describe("pattern order", () => {
+  const counts = JSON.parse(readFileSync("data/mates/counts.json", "utf8")) as Record<string, number>;
+
+  it("sorts by Lichess puzzle count or by name", () => {
+    expect(Object.keys(counts).sort()).toEqual(MATE_PATTERNS.map((p) => p.id).sort());
+    const common = sortPatterns(counts, "common").map((p) => counts[p.id]);
+    expect(common).toEqual([...common].sort((a, b) => b - a));
+    expect(sortPatterns(counts, "common")[0].id).toBe("backRankMate");
+    expect(sortPatterns(counts, "name")[0].id).toBe("anastasiaMate");
   });
 });
 

@@ -164,6 +164,14 @@ export const MATE_PATTERNS: readonly MatePattern[] = [
   },
 ];
 
+export type PatternSort = "common" | "name";
+
+/** Patterns by name, or by number of Lichess puzzles, most first. */
+export function sortPatterns(counts: Readonly<Record<string, number>>, sort: PatternSort): MatePattern[] {
+  const byName = [...MATE_PATTERNS].sort((a, b) => a.name.localeCompare(b.name));
+  return sort === "name" ? byName : byName.sort((a, b) => (counts[b.id] ?? 0) - (counts[a.id] ?? 0));
+}
+
 /** A line to solve: a start position and the moves from it. The solver plays the last move. */
 export interface MateLine {
   fen: string;
