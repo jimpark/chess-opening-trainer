@@ -1,8 +1,8 @@
 # Chess Trainer
 
 Desktop app for macOS and Windows that teaches chess openings as White and Black, then quizzes
-the user on the book moves. Built with Tauri 2, React and TypeScript. See
-[docs/design.md](docs/design.md).
+the user on the book moves. It also teaches 19 mating patterns, with puzzles for each. Built with
+Tauri 2, React and TypeScript. See [docs/design.md](docs/design.md).
 
 ## Develop
 
@@ -22,6 +22,7 @@ just release              # the same, signed with your Developer ID and notarize
 ## License
 
 GPL-3.0-or-later. Opening data from
-[lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), CC0. Engine:
+[lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), CC0. Mating puzzles from the
+[Lichess puzzle database](https://database.lichess.org/#puzzles), CC0. Engine:
 [Stockfish](https://stockfishchess.org), GPL-3.0. Piece sets: see
 [src/skins/LICENSES.txt](src/skins/LICENSES.txt).

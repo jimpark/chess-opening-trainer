@@ -6,6 +6,7 @@ import { database } from "./platform/db";
 import { findPosition } from "./core/explore";
 import { ExploreView, type ExploreRequest } from "./ui/ExploreView";
 import { SetupView, type SetupRequest } from "./ui/SetupView";
+import { MatesView } from "./ui/MatesView";
 import { ReviewView } from "./ui/ReviewView";
 import { SkinsView } from "./ui/SkinsView";
 import { StudyView, type Selection } from "./ui/StudyView";
@@ -13,7 +14,7 @@ import "./App.css";
 
 const book = lichessBook();
 
-type Tab = "study" | "review" | "explore" | "setup" | "skins";
+type Tab = "study" | "mates" | "review" | "explore" | "setup" | "skins";
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("study");
@@ -43,6 +44,8 @@ export default function App() {
     }));
     setTab("explore");
   }, []);
+  /** Incremented when the Review tab asks for a review of the mating puzzles. */
+  const [mateReview, setMateReview] = useState(0);
   /** Incremented when an import adds lines to the book, to rebuild views that read it. */
   const [bookVersion, setBookVersion] = useState(0);
 
@@ -71,6 +74,7 @@ export default function App() {
     <div className="app">
       <nav className="tabs">
         {tabButton("study", "Study")}
+        {tabButton("mates", "Mates")}
         {tabButton("review", "Review")}
         {tabButton("explore", "Explore")}
         {tabButton("setup", "Setup")}
@@ -93,6 +97,9 @@ export default function App() {
             }}
           />
         </div>
+        <div className="tab-pane" hidden={tab !== "mates"}>
+          <MatesView active={tab === "mates"} db={db} reviewRequest={mateReview} onAnalyze={analyzeSetup} />
+        </div>
         <div className="tab-pane" hidden={tab !== "review"}>
           <ReviewView
             active={tab === "review"}
@@ -102,6 +109,10 @@ export default function App() {
             onStudy={(s) => {
               setSelection(s);
               setTab("study");
+            }}
+            onReviewMates={() => {
+              setMateReview((n) => n + 1);
+              setTab("mates");
             }}
           />
         </div>
@@ -126,6 +137,13 @@ function TabIcon({ tab }: { tab: Tab }) {
       <>
         <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
         <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
+      </>
+    ),
+    mates: (
+      <>
+        <path d="M12 2.5v5M9.5 5h5" />
+        <path d="M12 10c1-2.2 3-3 4.8-2.6 2.7.6 3.7 3.6 2.2 6.1L17 17H7l-2-3.5c-1.5-2.5-.5-5.5 2.2-6.1C9 7 11 7.8 12 10z" />
+        <path d="M6.5 21h11" />
       </>
     ),
     review: (

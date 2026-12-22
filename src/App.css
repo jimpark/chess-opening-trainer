@@ -883,6 +883,63 @@ button.delete.confirm {
   font-size: 12px;
 }
 
+/* Mating patterns */
+
+.mate-actions {
+  display: flex;
+  gap: 8px;
+}
+
+button.secondary {
+  border-color: var(--border);
+  background: var(--panel);
+  padding: 5px 14px;
+}
+
+.families.mates .label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.families.mates .count {
+  flex: none;
+}
+
+.mate-legend {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 13px;
+}
+
+/* The ring colors match chessground's red and yellow brushes. */
+.mate-legend span {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #882020;
+  border-radius: 50%;
+}
+
+.mate-legend .covered + .blocked {
+  margin-left: 8px;
+}
+
+.mate-legend .blocked {
+  border-color: #e68f00;
+}
+
+.mate-moves {
+  margin: 0;
+}
+
+.puzzle-source {
+  margin: 0;
+  font-size: 12px;
+}
+
 /* Phones and tablets. The mockups are in the design canvas linked from docs/design.md (Mobile). */
 
 .tab-icon {
@@ -1045,7 +1102,7 @@ button.delete.confirm {
   .tabs {
     order: 1;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
     padding: 6px 0 calc(4px + env(safe-area-inset-bottom));
     border-bottom: none;

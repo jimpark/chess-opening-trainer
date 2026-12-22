@@ -21,6 +21,7 @@ target them.
 | Board               | `chessground` (Lichess board, GPL-3.0)                                                                                   |
 | Chess rules and PGN | `chessops` (Lichess, GPL-3.0): move generation, SAN, FEN, PGN with variations and comments                               |
 | Opening data        | Lichess `chess-openings` dataset (CC0), plus PGN import                                                                  |
+| Mating puzzles      | Lichess puzzle database (CC0), a selection of about 200 per pattern                                                      |
 | Storage             | Opening book: in memory, built from bundled TSVs at startup. User data: SQLite through `tauri-plugin-sql`. Offline only. |
 | Spaced repetition   | FSRS through `ts-fsrs` 6 (MIT)                                                                                           |
 | Engine              | Stockfish 19, compiled into the app (a sidecar process on Windows), UCI as text lines                                    |
@@ -160,6 +161,13 @@ All SQL goes through a two-method `Db` interface (`execute`, `select`, `?` place
   `.dev-data/trainer.db`.
 - In tests: `node:sqlite` in memory.
 - Without any of these, the app runs and says that progress is not saved.
+
+Schema version 3 adds the mating puzzles, keyed by Lichess puzzle id:
+
+```sql
+mate_attempts (puzzle_id PRIMARY KEY, solved, at)  -- solved: the latest try had no mistake or hint
+mate_cards    (puzzle_id PRIMARY KEY, ...)         -- the ts-fsrs columns of cards; missed puzzles only
+```
 
 ## Search
 
@@ -352,6 +360,31 @@ what is due. The quiz then follows the line:
   not created.
 
 At the end the panel shows first-try moves out of total.
+
+### Mates
+
+The Mates tab (`src/ui/MatesView.tsx`, rules in `src/core/mates.ts`) lists the 19 mating patterns
+that Lichess tags.
+
+- **Example.** Each pattern opens on the start of a forced mate that ends in it. The board holds only
+  the pieces the mate needs, plus the attacker's king, which a legal position must have.
+  `mates.test.ts` proves by search that the mate is forced, that the first move is the only one that
+  forces it in that number of moves, and that removing any piece breaks it. `MATE_PATTERNS` stores
+  the examples with White attacking. The app picks the attacking color at random each time an
+  example starts and turns the board so that the attacker is at the bottom.
+- **Practice.** Puzzles of one pattern, ones not tried yet first, from easy to hard. Both colors attack.
+  The app plays the opponent's moves. The solution's move is correct, and so is any move that gives
+  mate. "Mixed practice" draws from every pattern and names the pattern only after the mate.
+- **End position.** Rings mark the squares next to the king: red for squares the attacker covers,
+  orange for squares its own pieces block.
+- **Review.** A puzzle with a mistake or a hint joins the FSRS schedule, with the grades of Spaced
+  repetition applied to the whole puzzle. A puzzle solved at the first try is not scheduled. Due
+  puzzles show in the Mates and Review tabs.
+
+`scripts/select-mates.mjs` selects the puzzles from the Lichess database download and writes
+`data/mates/puzzles.tsv` (380 KB, loaded when first needed). Each pattern gets at least 200: up to 40
+mates in 1, the rest longer, spread over the ratings. Ids in the user's database must stay valid, so
+rerunning the script on a newer download removes the schedule of puzzles it no longer selects.
 
 ## Spaced repetition
 

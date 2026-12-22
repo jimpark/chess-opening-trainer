@@ -76,6 +76,27 @@ const MIGRATIONS: string[][] = [
        PRIMARY KEY (epd, uci)
      )`,
   ],
+  [
+    // Mating pattern puzzles the user has tried. solved: 1 if the latest try had no mistake or hint.
+    `CREATE TABLE mate_attempts (
+       puzzle_id TEXT PRIMARY KEY,
+       solved INTEGER NOT NULL,
+       at TEXT NOT NULL
+     )`,
+    // Schedule of the puzzles the user missed. The columns are those of cards.
+    `CREATE TABLE mate_cards (
+       puzzle_id TEXT PRIMARY KEY,
+       due TEXT NOT NULL,
+       stability REAL NOT NULL,
+       difficulty REAL NOT NULL,
+       scheduled_days INTEGER NOT NULL,
+       learning_steps INTEGER NOT NULL,
+       reps INTEGER NOT NULL,
+       lapses INTEGER NOT NULL,
+       state INTEGER NOT NULL,
+       last_review TEXT
+     )`,
+  ],
 ];
 
 export async function migrate(db: Db): Promise<void> {
@@ -128,9 +149,7 @@ export async function repertoireSummaries(db: Db, now = new Date()): Promise<Rep
   );
 }
 
-interface CardRow {
-  id: number;
-  epd: string;
+interface CardFields {
   due: string;
   stability: number;
   difficulty: number;
@@ -142,15 +161,18 @@ interface CardRow {
   last_review: string | null;
 }
 
+interface CardRow extends CardFields {
+  id: number;
+  epd: string;
+}
+
 export interface StoredCard extends Card {
   id: number;
   epd: string;
 }
 
-function toCard(r: CardRow): StoredCard {
+function toFsrsCard(r: CardFields): Card {
   return {
-    id: r.id,
-    epd: r.epd,
     due: new Date(r.due),
     stability: r.stability,
     difficulty: r.difficulty,
@@ -160,7 +182,26 @@ function toCard(r: CardRow): StoredCard {
     lapses: r.lapses,
     state: r.state as State,
     last_review: r.last_review ? new Date(r.last_review) : undefined,
-  } as StoredCard;
+  } as Card;
+}
+
+function toCard(r: CardRow): StoredCard {
+  return { ...toFsrsCard(r), id: r.id, epd: r.epd };
+}
+
+/** Values for the columns due to last_review, in the order of the table. */
+function cardValues(card: Card): unknown[] {
+  return [
+    card.due.toISOString(),
+    card.stability,
+    card.difficulty,
+    card.scheduled_days,
+    card.learning_steps,
+    card.reps,
+    card.lapses,
+    card.state,
+    card.last_review?.toISOString() ?? null,
+  ];
 }
 
 /** Cards of a repertoire, keyed by EPD. */
@@ -209,17 +250,7 @@ export async function recordAnswer(
   if (!shouldRecord(existing, grade, now)) return existing;
 
   const { card, log } = scheduler.next(existing ?? createEmptyCard(now), now, RATING[grade]);
-  const values = [
-    card.due.toISOString(),
-    card.stability,
-    card.difficulty,
-    card.scheduled_days,
-    card.learning_steps,
-    card.reps,
-    card.lapses,
-    card.state,
-    card.last_review?.toISOString() ?? null,
-  ];
+  const values = cardValues(card);
   let id: number;
   if (existing) {
     id = existing.id;
@@ -356,4 +387,47 @@ export async function setComment(db: Db, epd: string, uci: string, text: string,
     text.trim(),
     now.toISOString(),
   ]);
+}
+
+export interface MateProgress {
+  /** Puzzle id to whether the latest try had no mistake or hint. */
+  attempts: ReadonlyMap<string, boolean>;
+  /** Puzzle id to the time its next review is due. */
+  due: ReadonlyMap<string, Date>;
+}
+
+export async function mateProgress(db: Db): Promise<MateProgress> {
+  const attempts = await db.select<{ puzzle_id: string; solved: number }>(
+    "SELECT puzzle_id, solved FROM mate_attempts",
+  );
+  const cards = await db.select<{ puzzle_id: string; due: string }>(
+    "SELECT puzzle_id, due FROM mate_cards ORDER BY due",
+  );
+  return {
+    attempts: new Map(attempts.map((a) => [a.puzzle_id, a.solved === 1])),
+    due: new Map(cards.map((c) => [c.puzzle_id, new Date(c.due)])),
+  };
+}
+
+/**
+ * Saves a try at a mating puzzle. A puzzle enters the review schedule when the user makes a
+ * mistake or takes a hint; one solved at the first try does not. Returns the card, if any.
+ */
+export async function recordMate(db: Db, puzzleId: string, grade: Grade, now = new Date()): Promise<Card | undefined> {
+  await db.execute("INSERT OR REPLACE INTO mate_attempts (puzzle_id, solved, at) VALUES (?, ?, ?)", [
+    puzzleId,
+    grade === "good" ? 1 : 0,
+    now.toISOString(),
+  ]);
+  const [row] = await db.select<CardFields>("SELECT * FROM mate_cards WHERE puzzle_id = ?", [puzzleId]);
+  const existing = row && toFsrsCard(row);
+  if ((!existing && grade === "good") || !shouldRecord(existing, grade, now)) return existing;
+  const { card } = scheduler.next(existing ?? createEmptyCard(now), now, RATING[grade]);
+  await db.execute(
+    `INSERT OR REPLACE INTO mate_cards (puzzle_id, due, stability, difficulty, scheduled_days, learning_steps, reps,
+                                        lapses, state, last_review)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [puzzleId, ...cardValues(card)],
+  );
+  return card;
 }

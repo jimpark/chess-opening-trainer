@@ -13,8 +13,10 @@ import {
   cachedAnalysis,
   cardsOf,
   lineProgress,
+  mateProgress,
   migrate,
   recordAnswer,
+  recordMate,
   repertoireFor,
   repertoireSummaries,
 } from "./store";
@@ -105,5 +107,42 @@ describe("imports and comments", () => {
     expect(await commentFor(db, "p", "e2e4")).toEqual({ text: "My note", source: "user" });
     await setComment(db, "p", "e2e4", "");
     expect(await commentFor(db, "p", "e2e4")).toBeUndefined();
+  });
+});
+
+describe("mating puzzles", () => {
+  it("schedules only the puzzles the user missed", async () => {
+    const db = nodeDb();
+    await migrate(db);
+    expect(await recordMate(db, "easy", "good", T0)).toBeUndefined();
+    const missed = await recordMate(db, "missed", "again", T0);
+    await recordMate(db, "hinted", "hard", T0);
+    let p = await mateProgress(db);
+    expect(p.attempts).toEqual(
+      new Map([
+        ["easy", true],
+        ["missed", false],
+        ["hinted", false],
+      ]),
+    );
+    expect([...p.due.keys()].sort()).toEqual(["hinted", "missed"]);
+
+    // Solved when due: the interval grows and the puzzle counts as solved.
+    const later = await recordMate(db, "missed", "good", hours(24));
+    expect(later!.due.getTime()).toBeGreaterThan(missed!.due.getTime());
+    p = await mateProgress(db);
+    expect(p.attempts.get("missed")).toBe(true);
+    expect(p.due.get("missed")).toEqual(later!.due);
+  });
+
+  it("upgrades a database from the previous schema", async () => {
+    const { db, rep } = await setup();
+    await recordAnswer(db, rep.id, "epd-1", "good", undefined, T0);
+    await db.execute("DROP TABLE mate_attempts");
+    await db.execute("DROP TABLE mate_cards");
+    await db.execute("PRAGMA user_version = 2");
+    await migrate(db);
+    await recordMate(db, "x", "again", T0);
+    expect((await cardsOf(db, rep.id)).size).toBe(1);
   });
 });

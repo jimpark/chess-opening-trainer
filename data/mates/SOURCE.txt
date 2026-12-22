@@ -1,0 +1,4 @@
+Source: https://database.lichess.org/#puzzles (lichess_db_puzzle.csv.zst)
+File date: 2026-12-01
+License: CC0 1.0 (see ../lichess/COPYING.txt)
+Selected by scripts/select-mates.mjs
